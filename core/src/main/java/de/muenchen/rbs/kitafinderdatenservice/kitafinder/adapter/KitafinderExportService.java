@@ -17,8 +17,6 @@ import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.springframework.web.reactive.function.client.WebClientRequestException;
-import org.springframework.web.reactive.function.client.WebClientResponseException;
 import org.springframework.web.util.UriBuilder;
 
 import de.muenchen.rbs.kitafinderdatenservice.kitafinder.dto.KitafinderExportDTO;
@@ -99,7 +97,7 @@ public class KitafinderExportService {
 			} else {
 				return response.getBody();
 			}
-		} catch (WebClientRequestException | WebClientResponseException e) {
+		} catch (Exception e) {
 			log.debug("An error occured when calling the kitafinder.", e);
 			throw new KitafinderExportException(e.getClass().getName());
 		}

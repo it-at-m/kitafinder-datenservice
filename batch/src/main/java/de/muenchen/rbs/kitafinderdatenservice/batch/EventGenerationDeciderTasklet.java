@@ -48,7 +48,7 @@ public class EventGenerationDeciderTasklet implements Tasklet {
 			log.info("Expecting {} new Vertrag events.", newVertrag.getTotalElements());
 			if (newKind.getTotalElements() > eventThreshold || newVertrag.getTotalElements() > eventThreshold) {
 				log.error("Detected more new events than logically feasible. It seems like something went wrong, so this run will not generate any events...");
-				throw new RuntimeException("Not enough previous runs to generate events.");
+				throw new RuntimeException("Detected more new events than logically feasible. It seems like something went wrong, so this run will not generate any events...");
 			}
 
 			Page<Kind> kindAktuell = kindRepository.findAllAktuell(Pageable.ofSize(1));
