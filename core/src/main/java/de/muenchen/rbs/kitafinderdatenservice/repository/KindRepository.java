@@ -25,6 +25,9 @@ public interface KindRepository extends PagingAndSortingRepository<Kind, ExportI
 	@Query(value = "SELECT * FROM KIND WHERE export_id = (SELECT MAX(ID) FROM EXPORT_RUN)", nativeQuery = true)
 	Page<Kind> findAllMostRecent(Pageable page);
 
+	@Query(value = "SELECT * FROM KIND WHERE export_id = :exportId", nativeQuery = true)
+	Page<Kind> findByExportId(Long exportId, Pageable page);
+
 	@Query(value = "SELECT delete_by_export_id(:exportId)", nativeQuery = true)
 	int deleteByExportId(Long exportId);
 
@@ -32,6 +35,9 @@ public interface KindRepository extends PagingAndSortingRepository<Kind, ExportI
 			SELECT * FROM KIND
 			WHERE KIND.EXPORT_ID = (SELECT MAX(R.ID) FROM EXPORT_RUN R)
 			AND ID NOT IN (SELECT KIND_AKTUELL.ID FROM KIND_AKTUELL)
-			ORDER BY ID ASC""", nativeQuery = true)
+			ORDER BY ID ASC""", countQuery = """
+			SELECT COUNT(*) FROM KIND
+			WHERE KIND.EXPORT_ID = (SELECT MAX(R.ID) FROM EXPORT_RUN R)
+			AND ID NOT IN (SELECT KIND_AKTUELL.ID FROM KIND_AKTUELL)""", nativeQuery = true)
 	Page<Kind> findNew(Pageable page);
 }
