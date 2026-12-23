@@ -32,6 +32,7 @@
 
 		<!-- make sure to update parent pom version! -->
 		<spring.boot.version>3.4.4</spring.boot.version>
+		<testcontainers.version>1.21.4</testcontainers.version>
 	</properties>
 
     <!-- TODO -->

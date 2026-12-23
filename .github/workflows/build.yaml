@@ -20,7 +20,7 @@ env:
 
 jobs:
   compliance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout code
@@ -35,7 +35,7 @@ jobs:
           argvs: "--disable-dependabot --disable-secret-scanning --disable-code-scanning --display"
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Build and test the application
     steps:
       - uses: actions/checkout@v4
@@ -67,7 +67,7 @@ jobs:
           path: ${{ env.MVN_BUILD_TARGET_WEB }}
 
   build-and-push-image-to-ghcr:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build
     steps:
       - name: Checkout repository
